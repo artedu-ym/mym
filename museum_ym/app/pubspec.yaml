@@ -1,0 +1,21 @@
+name: museum_ym
+description: AI와 함께 다시 만나는 미술관
+publish_to: 'none'
+version: 1.0.0+1
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  shared_preferences: 2.5.3
+  image_picker: 1.1.2
+  path_provider: 2.1.5
+  flutter_local_notifications: 19.5.0
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/art/
