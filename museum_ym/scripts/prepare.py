@@ -42,7 +42,7 @@ for filename, title, author, year in [('bedroom','The Bedroom','Vincent van Gogh
     if not matching:
         raise RuntimeError(f'Could not verify public domain artwork: {title}')
     art = matching[0]
-        image_url = {
+    image_url = {
         'bedroom': 'https://upload.wikimedia.org/wikipedia/commons/5/50/Vincent_van_Gogh_-_The_Bedroom_-_1926.417_-_Art_Institute_of_Chicago.jpg',
         'water_lilies': 'https://upload.wikimedia.org/wikipedia/commons/6/65/Claude_Monet_-_Water_Lilies_-_1933.1157_-_Art_Institute_of_Chicago.jpg'
     }[filename]
