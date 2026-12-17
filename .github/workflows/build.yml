@@ -35,7 +35,7 @@ jobs:
           flutter --version
           flutter create --platforms=android,ios --org com.mym --project-name museum_ym --no-pub build_project
           python -m pip install Pillow
-          python scripts/prepare.py build_project
+          python museum_ym/scripts/prepare.py build_project
       - name: Resolve dependencies
         working-directory: build_project
         run: flutter pub get
