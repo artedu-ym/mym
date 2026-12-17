@@ -1,0 +1,4 @@
+build_project/
+artifacts/
+__pycache__/
+.DS_Store
