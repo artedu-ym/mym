@@ -1,0 +1,67 @@
+name: MUSEUM_ym Android & iOS
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    name: Build ${{ matrix.platform }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: android
+            os: ubuntu-latest
+          - platform: ios
+            os: macos-latest
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - if: matrix.platform == 'android'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Generate native Flutter projects
+        run: |
+          flutter --version
+          flutter create --platforms=android,ios --org com.mym --project-name museum_ym --no-pub build_project
+          python -m pip install Pillow
+          python scripts/prepare.py build_project
+      - name: Resolve dependencies
+        working-directory: build_project
+        run: flutter pub get
+      - name: Analyze & test
+        working-directory: build_project
+        run: |
+          flutter analyze --no-fatal-infos
+          flutter test
+      - name: Android release APK
+        if: matrix.platform == 'android'
+        working-directory: build_project
+        run: |
+          flutter build apk --release
+          mkdir -p ../artifacts
+          cp build/app/outputs/flutter-apk/app-release.apk ../artifacts/MUSEUM_ym.apk
+      - name: iOS unsigned IPA
+        if: matrix.platform == 'ios'
+        working-directory: build_project
+        run: |
+          flutter build ios --release --no-codesign
+          mkdir -p ../artifacts Payload
+          cp -R build/ios/iphoneos/Runner.app Payload/
+          zip -qry ../artifacts/MUSEUM_ym-unsigned.ipa Payload
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: MUSEUM_ym-${{ matrix.platform }}
+          path: artifacts/*
+          if-no-files-found: error
